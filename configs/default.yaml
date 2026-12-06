@@ -1,0 +1,59 @@
+# Синтетический пример для проверки установки. Числа не являются параметрами варианта.
+# Все десять номиналов здесь ссылаются на одну программу курса.
+grid:
+  dt_s: 1.0             # с
+  intervals: 10         # K интервалов, длительность T = K·dt_s [с], K+1 узлов
+  first_step: 0         # первый узел общего окна
+  last_step: 10         # последний узел включительно
+aircraft:
+  position_enu_m: [0, 0, 20]  # E, N, U [м]
+  speed_m_s: 5.0
+  gain_s_inv: 0.5
+  max_turn_rad_s: 0.2
+target:
+  state: [10, 20, 1, 0]       # E [м], N [м], vE [м/с], vN [м/с]
+  ground_up_m: 0
+sensor:
+  noise_enabled: true   # false для сравнения с аналитическими показаниями
+  range_std_m: 1.0
+  azimuth_std_rad: 0.01
+  elevation_std_rad: 0.01
+  min_range_m: 0.01
+  min_horizontal_m: 0.01
+filter:
+  process_density_m2_s3: 0.0  # точно равномерное движение
+  prior:
+    mode: independent
+    state: [8, 21, 0, 0, 0, 0]  # E,N,U [м], vE,vN,vU [м/с]
+    covariance:                  # независимые начальные ошибки по шести компонентам
+      - [4, 0, 0, 0, 0, 0]
+      - [0, 4, 0, 0, 0, 0]
+      - [0, 0, 4, 0, 0, 0]
+      - [0, 0, 0, 1, 0, 0]
+      - [0, 0, 0, 0, 1, 0]
+      - [0, 0, 0, 0, 0, 1]
+experiment:
+  seed: 2026                  # целое безразмерное
+  repeats: 4                  # для проверки плана
+  angle_tolerance_rad: 0.05
+  min_coverage: 0.9           # доля узлов окна
+  min_horizontal_speed_m_s: 0.01
+  family_alpha: 0.05          # семейный уровень ошибки
+  bootstrap_samples: 10000    # число повторных выборок
+programs:
+  level:
+    initial_course_rad: 0.0
+    legs:
+      - {first_step: 0, course_rad: 0.0, flight_path_rad: 0.0}
+scenarios:
+  # Градусы только для удобства ввода номиналов. В памяти — радианы.
+  - {nominal_deg: 0, program: level, side: right}  # сторона отсчёта номинала, right или left
+  - {nominal_deg: 20, program: level}
+  - {nominal_deg: 40, program: level}
+  - {nominal_deg: 60, program: level}
+  - {nominal_deg: 80, program: level}
+  - {nominal_deg: 100, program: level}
+  - {nominal_deg: 120, program: level}
+  - {nominal_deg: 140, program: level}
+  - {nominal_deg: 160, program: level}
+  - {nominal_deg: 180, program: level}

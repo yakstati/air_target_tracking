@@ -2,9 +2,9 @@
 # Все десять номиналов здесь ссылаются на одну программу курса.
 grid:
   dt_s: 1.0             # с
-  intervals: 10         # K интервалов, длительность T = K·dt_s [с], K+1 узлов
+  intervals: 500        # K интервалов, длительность T = K·dt_s [с], K+1 узлов
   first_step: 0         # первый узел общего окна
-  last_step: 10         # последний узел включительно
+  last_step: 500         # последний узел включительно
 aircraft:
   position_enu_m: [10000, 0, 1000]  # E, N, U [м]
   speed_m_s: 5.0
@@ -48,12 +48,21 @@ programs:
 scenarios:
   # Градусы только для удобства ввода номиналов. В памяти — радианы.
   - {nominal_deg: 0, program: level, side: right}  # сторона отсчёта номинала, right или left
+  - {nominal_deg: 10, program: level}
   - {nominal_deg: 20, program: level}
+  - {nominal_deg: 30, program: level}
   - {nominal_deg: 40, program: level}
+  - {nominal_deg: 50, program: level}
   - {nominal_deg: 60, program: level}
+  - {nominal_deg: 70, program: level}  
   - {nominal_deg: 80, program: level}
+  - {nominal_deg: 90, program: level}
   - {nominal_deg: 100, program: level}
+  - {nominal_deg: 110, program: level}
   - {nominal_deg: 120, program: level}
+  - {nominal_deg: 130, program: level}
   - {nominal_deg: 140, program: level}
+  - {nominal_deg: 150, program: level}
   - {nominal_deg: 160, program: level}
+  - {nominal_deg: 170, program: level}
   - {nominal_deg: 180, program: level}

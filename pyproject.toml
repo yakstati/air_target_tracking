@@ -21,6 +21,7 @@ test = ["pytest>=8"]
 
 [project.scripts]
 air-target-check = "air_target_tracking.config:main"
+air-target-sweep = "air_target_tracking.experiments.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -28,7 +29,7 @@ include = ["air_target_tracking*"]
 
 [tool.setuptools.data-files]
 "share/air_target_tracking/configs" = ["configs/default.yaml"]
-"share/air_target_tracking/docs" = ["docs/ekf.md"]
+"share/air_target_tracking/docs" = ["docs/ekf.md", "docs/angle_experiments.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

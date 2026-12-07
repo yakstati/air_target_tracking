@@ -269,8 +269,8 @@ def load_config(path: str | Path) -> ProjectConfig:
             raise ConfigError(f"scenarios.program: неизвестная программа {name!r}")
         labels.append(label)
         scenarios.append(AngleScenario(radians(label), programs[name], side))
-    if sorted(labels) != list(range(0, 181, 20)):
-        raise ConfigError("scenarios.nominal_deg: нужны 0, 20, …, 180 ровно по одному разу")
+    if sorted(labels) != list(range(0, 181, 10)):       ######### 1
+        raise ConfigError("scenarios.nominal_deg: нужны 0, 10, …, 180 ровно по одному разу")
     return ProjectConfig(grid, aircraft, target, sensor, _read_filter(data["filter"], target.ground_up_m),
                          _read_experiment(data["experiment"]), tuple(scenarios))
 

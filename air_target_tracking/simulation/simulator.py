@@ -1,6 +1,6 @@
 """Один эксперимент с заранее заданной программой полёта на общей сетке ENU."""
 from abc import ABC, abstractmethod
-from math import cos, pi
+from math import atan2, cos, pi
 
 from ..config import AircraftConfig, ProjectConfig
 from ..experiments.angle_sweep import repeat_generator
@@ -9,7 +9,7 @@ from ..geometry import wrap_angle
 from ..models.aircraft import AircraftState, ConstantSpeedAircraft
 from ..sensors.measurement_model import RangeAngleSensor
 from .results import FlightInterval, RunLog, Sample, SimulationResult
-from .scenario import AngleScenario, FlightProgram, TimeGrid
+from .scenario import AngleScenario, FlightProgram, TimeGrid, CourseLeg
 
 
 class Simulator(ABC):
@@ -50,7 +50,46 @@ class ProgrammedFlightSimulator(Simulator):
     def run(self, config: ProjectConfig, scenario: AngleScenario, repeat: int = 0) -> SimulationResult:
         """Сохранить K+1 состояний и пакетов, включая начальное и конечное наблюдения."""
         sensor = RangeAngleSensor(config.sensor, repeat_generator(config, repeat))
-        states, intervals = _fly_program(config.aircraft, scenario.program, config.grid)
+        # Направление движения цели в начальный момент.
+        target = config.target.initial
+
+        target_course = atan2(
+            target.east_m_s,
+            target.north_m_s
+        )
+
+        # Положительный угол — вправо, отрицательный — влево.
+        sign = 1.0 if scenario.side == "right" else -1.0
+
+        # Требуемый начальный курс самолёта.
+        aircraft_course = wrap_angle(
+            target_course - sign * scenario.nominal_rad
+        )
+
+        # Поворот всей программы относительно её исходного курса.
+        course_shift = wrap_angle(
+            aircraft_course - scenario.program.initial_course_rad
+        )
+
+        # Сохраняем структуру программы, но поворачиваем её направления.
+        program = FlightProgram(
+            initial_course_rad=aircraft_course,
+            legs=tuple(
+                CourseLeg(
+                    leg.first_step,
+                    wrap_angle(leg.course_rad + course_shift),
+                    leg.flight_path_rad
+                )
+                for leg in scenario.program.legs
+            )
+        )
+
+        # Рассчитываем движение самолёта по скорректированной программе.
+        states, intervals = _fly_program(
+            config.aircraft,
+            program,
+            config.grid
+        )
         ekf = ExtendedKalmanFilter(config.sensor, config.filter.process_density_m2_s3)
         prior = config.filter.prior
         posterior = None

@@ -6,7 +6,7 @@ grid:
   first_step: 0         # первый узел общего окна
   last_step: 500         # последний узел включительно
 aircraft:
-  position_enu_m: [10000, 0, 1000]  # E, N, U [м]
+  position_enu_m: [100000, -2000, 1000]  # E, N, U [м]
   speed_m_s: 5.0
   gain_s_inv: 0.5
   max_turn_rad_s: 0.2
